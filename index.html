@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vrieth Paul — BSIT Student Portfolio">
+
+    <title>Vrieth Paul | Digital Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-dark">
+
+    <!-- =====================================================
+         FUTURISTIC SYSTEM BOOT INTRO & LOADER
+    ===================================================== -->
+    <div class="page-loader" id="pageLoader" role="dialog" aria-label="System Boot Sequence">
+        <div class="loader-jungle-ring"></div>
+        <div class="boot-console" id="bootConsole">
+            <div class="boot-header">
+                <div class="boot-dots">
+                    <span class="boot-dot red"></span>
+                    <span class="boot-dot yellow"></span>
+                    <span class="boot-dot green"></span>
+                </div>
+                <span class="boot-tag">VP-OS // DIGITAL JUNGLE v2.6</span>
+                <span class="boot-status-pill">INITIALIZING</span>
+            </div>
+            <div class="boot-terminal-body">
+                <div class="boot-lines" id="bootLines">
+                    <div class="boot-line" data-step="1"><span class="prompt-sym">></span> INITIALIZING ENVIRONMENT...
+                    </div>
+                    <div class="boot-line" data-step="2"><span class="prompt-sym">></span> JUNGLE SYSTEM ........ <span
+                            class="boot-online">[ ONLINE ]</span></div>
+                    <div class="boot-line" data-step="3"><span class="prompt-sym">></span> PORTFOLIO CORE ....... <span
+                            class="boot-online">[ ONLINE ]</span></div>
+                    <div class="boot-line" data-step="4"><span class="prompt-sym">></span> PROJECT DATABASE ..... <span
+                            class="boot-online">[ ONLINE ]</span></div>
+                    <div class="boot-line" data-step="5"><span class="prompt-sym">></span> CONTACT SYSTEM ....... <span
+                            class="boot-online">[ ONLINE ]</span></div>
+                </div>
+                <div class="boot-progress-wrap">
+                    <div class="boot-progress-bar" id="bootProgressBar"></div>
+                </div>
+            </div>
+            <div class="boot-footer">
+                <button class="boot-skip-btn" id="bootSkipBtn" type="button" aria-label="Skip Boot Sequence">
+                    <span>SKIP [ESC]</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Cursor Elements -->
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         AMBIENT HIGH-PERFORMANCE CANVAS (JUNGLE / SNOW / FIREWORKS)
+    ===================================================== -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- =====================================================
+         JUNGLE BOTANICAL ENVIRONMENT & ATMOSPHERE LAYERS
+    ===================================================== -->
+    <div class="jungle-environment" aria-hidden="true">
+        <!-- Far Canopy Light Rays -->
+        <div class="sunbeam-container">
+            <div class="sunbeam beam-1"></div>
+            <div class="sunbeam beam-2"></div>
+            <div class="sunbeam beam-3"></div>
+        </div>
+
+        <!-- Ambient Atmospheric Nebulae / Aurora Glow -->
+        <div class="jungle-nebula nebula-cyan"></div>
+        <div class="jungle-nebula nebula-emerald"></div>
+        <div class="jungle-nebula nebula-gold"></div>
+
+        <!-- Digital Grid & Tech Lines -->
+        <div class="cyber-grid"></div>
+
+        <!-- Perimeter Botanical Foliage & Silhouette Frames -->
+        <div class="foliage-frame top-left">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="jungle-leaf-svg">
+                <path d="M-20 -20 C60 40, 110 130, 80 260 C120 180, 190 120, 290 80 C190 70, 120 40, -20 -20Z"
+                    fill="currentColor" opacity="0.32" />
+                <path d="M-10 -10 C90 10, 170 80, 200 210 C180 130, 240 70, 310 30 C200 20, 110 0, -10 -10Z"
+                    fill="currentColor" opacity="0.22" />
+                <path d="M20 -20 Q100 120 60 250" stroke="var(--jungle-glow)" stroke-width="1.8" opacity="0.4"
+                    stroke-dasharray="4 6" />
+            </svg>
+        </div>
+
+        <div class="foliage-frame top-right">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="jungle-leaf-svg">
+                <path d="M340 -20 C260 40, 210 130, 240 260 C200 180, 130 120, 30 80 C130 70, 200 40, 340 -20Z"
+                    fill="currentColor" opacity="0.32" />
+                <path d="M330 -10 C230 10, 150 80, 120 210 C140 130, 80 70, 10 30 C120 20, 210 0, 330 -10Z"
+                    fill="currentColor" opacity="0.22" />
+                <path d="M300 -20 Q220 120 260 250" stroke="var(--jungle-glow)" stroke-width="1.8" opacity="0.4"
+                    stroke-dasharray="4 6" />
+            </svg>
+        </div>
+
+        <!-- Glowing Cyber Hanging Vines -->
+        <div class="hanging-vine vine-left">
+            <svg viewBox="0 0 60 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M30 0 Q10 150 40 300 T20 500 T35 700" stroke="var(--accent)" stroke-width="2" opacity="0.3" />
+                <circle cx="40" cy="300" r="4" fill="var(--accent)" opacity="0.7" class="vine-node pulse-1" />
+                <circle cx="20" cy="500" r="3.5" fill="var(--jungle-green)" opacity="0.8" class="vine-node pulse-2" />
+                <circle cx="35" cy="700" r="5" fill="var(--accent)" opacity="0.9" class="vine-node pulse-3" />
+            </svg>
+        </div>
+
+        <div class="hanging-vine vine-right">
+            <svg viewBox="0 0 60 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M30 0 Q50 170 20 340 T45 520 T25 700" stroke="var(--jungle-green)" stroke-width="2"
+                    opacity="0.3" />
+                <circle cx="20" cy="340" r="4" fill="var(--jungle-green)" opacity="0.7" class="vine-node pulse-2" />
+                <circle cx="45" cy="520" r="3.5" fill="var(--accent)" opacity="0.8" class="vine-node pulse-1" />
+                <circle cx="25" cy="700" r="5" fill="var(--jungle-green)" opacity="0.9" class="vine-node pulse-3" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         SIGNATURE INTERACTIVE JUNGLE MONKEY COMPANION
+    ===================================================== -->
+    <aside class="monkey-companion-track" id="monkeyTrack" aria-label="Interactive Monkey Guide">
+        <div class="monkey-guide-vine"></div>
+        <div class="monkey-entity" id="jungleMonkey" role="button" tabindex="0"
+            aria-label="Jungle Monkey Companion (Click to cheer)">
+            <!-- Speech / Reaction Bubble -->
+            <div class="monkey-speech" id="monkeySpeech">
+                <span>Welcome to my world! 🌿</span>
+            </div>
+
+            <!-- Stylized Cyber-Jungle Monkey Vector Character -->
+            <svg viewBox="0 0 120 140" class="monkey-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tail with animated curl -->
+                <path class="monkey-tail" d="M38 100 Q15 125 10 95 Q5 65 24 55 Q35 50 30 65" fill="none"
+                    stroke="#6b4c35" stroke-width="6.5" stroke-linecap="round" />
+
+                <!-- Left Arm hanging / grasping vine -->
+                <path class="monkey-arm left-arm" d="M42 66 Q20 50 22 28" fill="none" stroke="#7a553c"
+                    stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="22" cy="28" r="4.5" fill="#e8ba98" />
+
+                <!-- Feet & Legs -->
+                <ellipse cx="44" cy="114" rx="7" ry="5.5" fill="#7a553c" />
+                <ellipse cx="76" cy="114" rx="7" ry="5.5" fill="#7a553c" />
+                <circle cx="44" cy="116" r="3.5" fill="#e8ba98" />
+                <circle cx="76" cy="116" r="3.5" fill="#e8ba98" />
+
+                <!-- Main Body -->
+                <ellipse class="monkey-torso" cx="60" cy="85" rx="24" ry="28" fill="#7a553c" />
+                <ellipse cx="60" cy="88" rx="16" ry="20" fill="#e8ba98" opacity="0.95" />
+
+                <!-- Cyber Glowing Bio-Collar / Pendant -->
+                <path d="M48 68 Q60 76 72 68" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+                <circle cx="60" cy="74" r="3.5" fill="var(--accent)" class="collar-gem" />
+
+                <!-- Right Arm holding ledge or waving -->
+                <path class="monkey-arm right-arm" d="M78 66 Q98 60 94 40" fill="none" stroke="#7a553c"
+                    stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="94" cy="40" r="4.5" fill="#e8ba98" />
+
+                <!-- Ears -->
+                <circle cx="36" cy="42" r="10.5" fill="#7a553c" />
+                <circle cx="36" cy="42" r="6" fill="#e8ba98" />
+                <circle cx="84" cy="42" r="10.5" fill="#7a553c" />
+                <circle cx="84" cy="42" r="6" fill="#e8ba98" />
+
+                <!-- Head -->
+                <ellipse cx="60" cy="42" rx="22" ry="20" fill="#7a553c" />
+
+                <!-- Face Mask -->
+                <path d="M46 36 C42 26 53 26 60 33 C67 26 78 26 74 36 C74 48 68 55 60 55 C52 55 46 48 46 36 Z"
+                    fill="#e8ba98" />
+
+                <!-- Eyes with blinking animation -->
+                <g class="monkey-eyes">
+                    <circle cx="53" cy="38" r="3.2" fill="#1b120c" />
+                    <circle cx="54" cy="37" r="1.1" fill="#ffffff" />
+                    <circle cx="67" cy="38" r="3.2" fill="#1b120c" />
+                    <circle cx="68" cy="37" r="1.1" fill="#ffffff" />
+                </g>
+
+                <!-- Cheerful Snout & Mouth -->
+                <ellipse cx="60" cy="45" rx="3" ry="2" fill="#523826" />
+                <path class="monkey-smile" d="M55 48 Q60 53 65 48" fill="none" stroke="#3d2719" stroke-width="1.8"
+                    stroke-linecap="round" />
+
+                <!-- Holiday Santa Hat (Appears only during Christmas Theme) -->
+                <g class="monkey-santa-hat">
+                    <path d="M44 30 Q60 10 76 30" fill="#e62e3d" />
+                    <rect x="42" y="27" width="36" height="7" rx="3.5" fill="#ffffff" />
+                    <circle cx="60" cy="11" r="5" fill="#ffffff" />
+                </g>
+            </svg>
+    </aside>
+
+    <!-- =====================================================
+         INTERACTIVE PORTFOLIO MAP (JUNGLE TRAIL HUD)
+    ===================================================== -->
+    <aside class="jungle-trail-hud" id="jungleTrailHud" aria-label="Interactive Jungle Trail Navigation">
+        <div class="trail-header">
+            <span class="trail-icon" aria-hidden="true">🧭</span>
+            <span class="trail-title">TRAIL MAP</span>
+        </div>
+
+        <div class="trail-path-wrapper">
+            <div class="trail-track-line"></div>
+            <div class="trail-track-fill" id="trailTrackFill"></div>
+
+            <nav class="trail-nodes" aria-label="Jungle Trail Destinations">
+                <a href="#about" class="trail-node" data-target="about" aria-label="Destination 01: About Me">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">01</span>
+                    <span class="trail-node-name">ABOUT</span>
+                </a>
+                <a href="#skills" class="trail-node" data-target="skills" aria-label="Destination 02: Skills & Tech">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">02</span>
+                    <span class="trail-node-name">SKILLS</span>
+                </a>
+                <a href="#projects" class="trail-node" data-target="projects"
+                    aria-label="Destination 03: Projects Showcase">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">03</span>
+                    <span class="trail-node-name">PROJECTS</span>
+                </a>
+                <a href="#capstone" class="trail-node" data-target="capstone"
+                    aria-label="Destination 04: Capstone Project">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">04</span>
+                    <span class="trail-node-name">CAPSTONE</span>
+                </a>
+                <a href="#experience" class="trail-node" data-target="experience"
+                    aria-label="Destination 04: Experience & OJT">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">05</span>
+                    <span class="trail-node-name">EXPERIENCE</span>
+                </a>
+                <a href="#education" class="trail-node" data-target="education"
+                    aria-label="Destination 05: Education Timeline">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">06</span>
+                    <span class="trail-node-name">EDUCATION</span>
+                </a>
+                <a href="#contact" class="trail-node" data-target="contact"
+                    aria-label="Destination 06: Contact Terminal">
+                    <span class="trail-node-pip"></span>
+                    <span class="trail-node-num">07</span>
+                    <span class="trail-node-name">CONTACT</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="Vrieth Paul Portfolio Home">
+                <div class="logo-mark">
+                    <span class="mark-core">VP</span>
+                    <span class="mark-dot">.</span>
+                </div>
+                <div class="logo-text">
+                    <strong>VP<span>.</span></strong>
+                    <small>PORTFOLIO / 2026</small>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#capstone">Capstone</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- 3-Way Cycle Button: Dark ☼ -> Light ☾ -> Christmas 🎄 -->
+                <button class="theme-toggle" id="themeToggle" type="button"
+                    aria-label="Switch Theme (Dark, Light, Christmas)">
+                    <span class="theme-icon" aria-hidden="true">☼</span>
+                    <span class="theme-label" id="themeLabel">DARK</span>
+                </button>
+
+                <a href="#contact" class="talk-button">
+                    LET'S TALK <span aria-hidden="true">↗</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu"
+                    aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="mainContent">
+
+        <!-- =====================================================
+             HERO SECTION
+        ===================================================== -->
+        <section id="home" class="hero section">
+            <!-- Cinematic Jungle Atmospheric Depth Layers -->
+            <div class="hero-cinematic-depth" aria-hidden="true">
+                <div class="hero-canopy-silhouette"></div>
+                <div class="hero-mist-far"></div>
+                <div class="hero-mist-near"></div>
+                <div class="hero-light-shaft"></div>
+            </div>
+
+            <!-- Realistic Christmas String Lights along Hero Header -->
+            <div class="xmas-string xmas-string-top" aria-hidden="true"></div>
+
+            <div class="hero-container">
+                <div class="hero-content reveal">
+                    <div class="system-status">
+                        <span class="status-indicator"></span>
+                        <span class="status-text">SYSTEM ONLINE</span>
+                        <span class="status-tag">DIGITAL JUNGLE OS</span>
+                    </div>
+
+                    <p class="eyebrow">
+                        BSIT STUDENT / LEARNING WEB DEVELOPMENT
+                    </p>
+
+                    <h1 class="hero-title">
+                        Hello<br>
+                        I'm <em>Vrieth</em><br>
+                        Paul.
+                    </h1>
+
+                    <p class="hero-description">
+                        I'm Vrieth Paul, a Bachelor of Science in Information Technology student
+                        who enjoys learning, building websites and applications, and creating
+                        practical digital solutions.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="https://landslide-system-6zj5.onrender.com/" class="primary-button">
+                            <span>EXPLORE MY WORK</span> <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <a href="#about" class="secondary-button">
+                            <span>ABOUT ME</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <b>01</b>
+                            <span>DEVELOPER</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <b>02</b>
+                            <span>BSIT STUDENT</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <b>03</b>
+                            <span>TECH ENTHUSIAST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal delay-1">
+                    <div class="scan-ring"></div>
+                    <div class="jungle-halo"></div>
+
+                    <div class="image-frame card-3d">
+                        <div class="frame-decor corner-tl"></div>
+                        <div class="frame-decor corner-tr"></div>
+                        <div class="frame-decor corner-bl"></div>
+                        <div class="frame-decor corner-br"></div>
+
+                        <div class="frame-label top-left">
+                            VP / 001
+                        </div>
+
+                        <div class="frame-label top-right">
+                            PROFILE
+                        </div>
+
+                        <img src="ID NAKO.jpeg" alt="Vrieth Paul" class="hero-profile-img">
+
+                        <div class="image-overlay"></div>
+
+                        <div class="frame-label bottom-left">
+                            BSIT STUDENT
+                        </div>
+
+                        <div class="frame-label bottom-right">
+                            2026
+                        </div>
+                    </div>
+
+                    <div class="floating-chip chip-one">
+                        <span class="chip-dot"></span> CREATIVE
+                    </div>
+
+                    <div class="floating-chip chip-two">
+                        <span class="chip-dot"></span> LEARNING
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span class="scroll-mouse"><i class="mouse-wheel"></i></span>
+                <span class="scroll-text">SCROLL <span class="divider"></span> EXPLORE</span>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ABOUT SECTION
+        ===================================================== -->
+        <section id="about" class="section about-section">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-number">01</span>
+                    <span class="section-label">GET TO KNOW ME</span>
+                </div>
+                <h2>
+                    About <em>Me</em>
+                </h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-intro reveal card-3d">
+                    <!-- Realistic Christmas String Lights for About Card -->
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="mini-card">
+                        VP / ABOUT
+                    </div>
+
+                    <h3>
+                        Always a beginner at heart,<br>
+                        <em>eager to learn more.</em>
+                    </h3>
+
+                    <div class="about-line"></div>
+                </div>
+
+                <div class="about-text reveal delay-1 card-3d">
+                    <!-- Realistic Christmas String Lights for Info Card -->
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <p>
+                        I'm a Bachelor of Science in Information Technology student with a
+                        growing interest in programming, web development, databases, and
+                        software development.
+                    </p>
+
+                    <p>
+                        I enjoy learning new technologies and creating practical systems
+                        that can help with real-world problems. Through school projects,
+                        personal projects, and workplace experience, I continue to improve
+                        my skills and gain valuable experience.
+                    </p>
+
+                    <div class="about-info">
+                        <div class="info-block">
+                            <span>NAME</span>
+                            <strong>Vrieth Paul</strong>
+                        </div>
+
+                        <div class="info-block">
+                            <span>COURSE</span>
+                            <strong>BS Information Technology</strong>
+                        </div>
+
+                        <div class="info-block">
+                            <span>FOCUS</span>
+                            <strong>Web Development</strong>
+                        </div>
+
+                        <div class="info-block">
+                            <span>STATUS</span>
+                            <strong>IT Student</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SKILLS SECTION
+        ===================================================== -->
+        <section id="skills" class="section skills-section">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-number">02</span>
+                    <span class="section-label">WHAT I USE</span>
+                </div>
+                <h2>
+                    Skills &amp; <em>Technologies</em>
+                </h2>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card reveal card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>01</b>
+                    <div class="skill-icon">&lt;/&gt;</div>
+                    <h3>HTML</h3>
+                    <p>Creating structured and semantic web pages.</p>
+                    <span>WEB</span>
+                </article>
+
+                <article class="skill-card reveal delay-1 card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>02</b>
+                    <div class="skill-icon">#</div>
+                    <h3>CSS</h3>
+                    <p>Designing responsive and modern user interfaces.</p>
+                    <span>DESIGN</span>
+                </article>
+
+                <article class="skill-card reveal delay-2 card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>03</b>
+                    <div class="skill-icon">JS</div>
+                    <h3>JavaScript</h3>
+                    <p>Adding functionality and interaction to websites.</p>
+                    <span>SCRIPTING</span>
+                </article>
+
+                <article class="skill-card reveal card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>04</b>
+                    <div class="skill-icon">JV</div>
+                    <h3>Java</h3>
+                    <p>Developing applications and CRUD systems.</p>
+                    <span>PROGRAMMING</span>
+                </article>
+
+                <article class="skill-card reveal delay-1 card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>05</b>
+                    <div class="skill-icon">DB</div>
+                    <h3>MySQL</h3>
+                    <p>Managing databases and storing application data.</p>
+                    <span>DATABASE</span>
+                </article>
+
+                <article class="skill-card reveal delay-2 card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>06</b>
+                    <div class="skill-icon">GH</div>
+                    <h3>GitHub</h3>
+                    <p>Managing and sharing software development projects.</p>
+                    <span>VERSION CONTROL</span>
+                </article>
+
+                <article class="skill-card reveal card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>07</b>
+                    <div class="skill-icon">VS</div>
+                    <h3>VS Code</h3>
+                    <p>Writing and managing web development projects.</p>
+                    <span>DEVELOPMENT</span>
+                </article>
+
+                <article class="skill-card reveal delay-1 card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>08</b>
+                    <div class="skill-icon">PHP</div>
+                    <h3>Laravel &amp; PHP</h3>
+                    <p>Building dynamic web applications using PHP and Laravel.</p>
+                    <span>BACKEND</span>
+                </article>
+
+                <article class="skill-card reveal delay-2 card-3d">
+                    <div class="xmas-string xmas-string-mini" aria-hidden="true"></div>
+                    <b>09</b>
+                    <div class="skill-icon">IT</div>
+                    <h3>IT Skills</h3>
+                    <p>Computer operations, troubleshooting, and digital workplace tasks.</p>
+                    <span>TECHNOLOGY</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROJECTS SECTION (WITH INTERACTIVE PROJECT MODAL)
+        ===================================================== -->
+        <section id="projects" class="section projects-section">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-number">03</span>
+                    <span class="section-label">SELECTED WORK</span>
+                </div>
+                <h2>
+                    Featured <em>Projects</em>
+                </h2>
+            </div>
+
+            <div class="projects-list">
+
+                <!-- 01: POS PROJECT -->
+                <div class="project-card project-link-card reveal card-3d" data-title="Point of Sale System"
+                    data-type="WEB APPLICATION"
+                    data-description="Products, orders, transactions, payments, receipts, and sales history in one system."
+                    data-tech="HTML, CSS, JavaScript" data-link="https://pos-system.webbs2828.workers.dev/"
+                    data-images="pos1.jpg,pos2.jpg,pos3.jpg" role="button" tabindex="0"
+                    aria-label="Open Point of Sale System Details Modal">
+
+                    <!-- Realistic Physical Christmas String Lights draped along card -->
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image">
+                        <img src="pos1.jpg" alt="Point of Sale System" class="project-slide active">
+                        <img src="pos2.jpg" alt="Point of Sale System screenshot" class="project-slide">
+                        <img src="pos3.jpg" alt="Point of Sale System screenshot" class="project-slide">
+
+                        <div class="project-image-overlay"></div>
+
+                        <span class="image-status">
+                            PROJECT / 01
+                        </span>
+
+                        <a href="https://pos-system.webbs2828.workers.dev/" target="_blank" rel="noopener noreferrer"
+                            class="image-open direct-link" title="Open project directly">
+                            OPEN ↗
+                        </a>
+
+                        <div class="project-card-dots"></div>
+                    </div>
+
+                    <div class="project-number">
+                        01
+                    </div>
+
+                    <div class="project-content">
+                        <span>WEB APPLICATION</span>
+                        <h3>Point of Sale System</h3>
+                        <p>
+                            Products, orders, transactions, payments, receipts,
+                            and sales history in one system.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>HTML</i>
+                            <i>CSS</i>
+                            <i>JavaScript</i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02: GBAI WALLET -->
+                <div class="project-card project-link-card reveal delay-1 card-3d" data-title="GBAI Wallet"
+                    data-type="DIGITAL WALLET"
+                    data-description="An educational local wallet system with balance and transaction features."
+                    data-tech="HTML, CSS, JAVASCRIPT" data-link="#" data-images="gbai.jpg,gbai2.jpg,gbai3.jpg"
+                    role="button" tabindex="0" aria-label="Open GBAI Wallet Details Modal">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image">
+                        <img src="gbai.jpg" alt="GBAI Wallet" class="project-slide active">
+                        <img src="gbai2.jpg" alt="GBAI Wallet screenshot" class="project-slide">
+                        <img src="gbai3.jpg" alt="GBAI Wallet screenshot" class="project-slide">
+
+                        <div class="project-image-overlay"></div>
+
+                        <span class="image-status">
+                            PROJECT / 02
+                        </span>
+
+                        <span class="image-open">
+                            OPEN ↗
+                        </span>
+
+                        <div class="project-card-dots"></div>
+                    </div>
+
+                    <div class="project-number">
+                        02
+                    </div>
+
+                    <div class="project-content">
+                        <span>DIGITAL WALLET</span>
+                        <h3>GBAI Wallet</h3>
+                        <p>
+                            An educational local wallet system with balance
+                            and transaction features.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>HTML</i>
+                            <i>CSS</i>
+                            <i>JAVASCRIPT</i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03: USER MANAGEMENT -->
+                <div class="project-card project-link-card reveal card-3d" data-title="User Management System"
+                    data-type="FULL-STACK WEB APPLICATION"
+                    data-description="Administrative user management with roles, profiles, logs, and controls."
+                    data-tech="LARAVEL, REACT, INERTIA, MYSQL"
+                    data-link="https://user-management-system-ki3y.onrender.com"
+                    data-images="user1.jpg,user2.jpg,user3.jpg" role="button" tabindex="0"
+                    aria-label="Open User Management System Details Modal">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image">
+                        <img src="user1.jpg" alt="User Management System" class="project-slide active">
+                        <img src="user2.jpg" alt="User Management System screenshot" class="project-slide">
+                        <img src="user3.jpg" alt="User Management System screenshot" class="project-slide">
+
+                        <div class="project-image-overlay"></div>
+
+                        <span class="image-status">
+                            PROJECT / 03
+                        </span>
+
+                        <span class="image-open">
+                            OPEN ↗
+                        </span>
+
+                        <div class="project-card-dots"></div>
+                    </div>
+
+                    <div class="project-number">
+                        03
+                    </div>
+
+                    <div class="project-content">
+                        <span>FULL-STACK WEB APPLICATION</span>
+                        <h3>User Management System</h3>
+                        <p>
+                            Administrative user management with roles,
+                            profiles, logs, and controls.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>LARAVEL</i>
+                            <i>REACT</i>
+                            <i>INERTIA</i>
+                            <i>MYSQL</i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04: STOCKVAULT -->
+                <div class="project-card project-link-card reveal delay-1 card-3d" data-title="STOCKVAULT"
+                    data-type="INVENTORY & SALES"
+                    data-description="Centralized inventory, stock, users, sales, and transaction management."
+                    data-tech="LARAVEL, REACT, MYSQL" data-link="https://stockvault-f24i.onrender.com"
+                    data-images="stockvault1.jpg,stockvault2.jpg,stockvault3.jpg" role="button" tabindex="0"
+                    aria-label="Open STOCKVAULT Details Modal">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image">
+                        <img src="stockvault1.jpg" alt="STOCKVAULT" class="project-slide active">
+                        <img src="stockvault2.jpg" alt="STOCKVAULT screenshot" class="project-slide">
+                        <img src="stockvault3.jpg" alt="STOCKVAULT screenshot" class="project-slide">
+
+                        <div class="project-image-overlay"></div>
+
+                        <span class="image-status">
+                            PROJECT / 04
+                        </span>
+
+                        <span class="image-open">
+                            OPEN ↗
+                        </span>
+
+                        <div class="project-card-dots"></div>
+                    </div>
+
+                    <div class="project-number">
+                        04
+                    </div>
+
+                    <div class="project-content">
+                        <span>INVENTORY &amp; SALES</span>
+                        <h3>STOCKVAULT</h3>
+                        <p>
+                            Centralized inventory, stock, users, sales,
+                            and transaction management.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>LARAVEL</i>
+                            <i>REACT</i>
+                            <i>MYSQL</i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04: EQUIPMENT BORROWING SYSTEM -->
+                <div class="project-card project-link-card reveal delay-1 card-3d"
+                    data-title="EQUIPMENT BORROWING SYSTEM" data-type="EQUIPMENT MANAGEMENT" data-description="A web-based system for managing equipment, categories, 
+                    borrow requests, and equipment returns." data-tech="LARAVEL, REACT, MYSQL"
+                    data-link="https://equipment-borrowing-frontend.webbs2828.workers.dev"
+                    data-images="equipment1.png,equipment2.png,equipment3.png" role="button" tabindex="0"
+                    aria-label="Open Equipment Borrowing System Details Modal">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image">
+                        <img src="equipment1.png" alt="Equipment Borrowing System dashboard"
+                            class="project-slide active">
+                        <img src="equipment2.png" alt="Equipment Borrowing System equipment management"
+                            class="project-slide">
+                        <img src="equipment3.png" alt="Equipment Borrowing System borrowing requests"
+                            class="project-slide">
+
+                        <div class="project-image-overlay"></div>
+
+                        <span class="image-status">
+                            PROJECT / 05
+                        </span>
+
+                        <span class="image-open">
+                            OPEN ↗
+                        </span>
+
+                        <div class="project-card-dots"></div>
+                    </div>
+
+                    <div class="project-number">
+                        05
+                    </div>
+
+                    <div class="project-content">
+                        <span>EQUIPMENT MANAGEMENT</span>
+                        <h3>EQUIPMENT BORROWING SYSTEM</h3>
+                        <p>
+                            A web-based system for managing equipment,
+                            categories, borrowing requests, and equipment returns.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>LARAVEL</i>
+                            <i>REACT</i>
+                            <i>MYSQL</i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 05: STUDENT INFO MANAGE -->
+                <div class="project-card project-link-card reveal delay-1 card-3d" data-title="STUDENT INFO MANAGE"
+                    data-type="STUDENT MANAGEMENT"
+                    data-description="A centralized student information management system for managing student records, departments, and user accounts."
+                    data-tech="LARAVEL, PHP, MYSQL" data-link="https://student-info-manage-51l2.onrender.com"
+                    data-images="student-info1.jpg,student-info2.jpg,student-info3.jpg" role="button" tabindex="0"
+                    aria-label="Open STUDENT INFO MANAGE Details Modal">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image">
+                        <img src="student-info1.jpg" alt="STUDENT INFO MANAGE" class="project-slide active">
+                        <img src="student-info2.jpg" alt="Student management screenshot" class="project-slide">
+                        <img src="student-info3.jpg" alt="Student records screenshot" class="project-slide">
+
+                        <div class="project-image-overlay"></div>
+
+                        <span class="image-status">
+                            PROJECT / 06
+                        </span>
+
+                        <span class="image-open">
+                            OPEN ↗
+                        </span>
+
+                        <div class="project-card-dots"></div>
+                    </div>
+
+                    <div class="project-number">
+                        06
+                    </div>
+
+                    <div class="project-content">
+                        <span>STUDENT MANAGEMENT</span>
+                        <h3>STUDENT INFO MANAGE</h3>
+                        <p>
+                            A centralized system for managing student records,
+                            departments, and user accounts.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>LARAVEL</i>
+                            <i>PHP</i>
+                            <i>MYSQL</i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 05: FUTURE PROJECT -->
+                <article class="project-card coming-soon reveal card-3d">
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <div class="project-image future-project-image">
+                        <div class="future-icon">
+                            +
+                        </div>
+                        <span class="image-status">
+                            PROJECT / 07
+                        </span>
+                    </div>
+
+                    <div class="project-number">
+                        07
+                    </div>
+
+                    <div class="project-content">
+                        <span>IN DEVELOPMENT</span>
+                        <h3>Future Project</h3>
+                        <p>
+                            More systems will be added as I continue
+                            developing my skills.
+                        </p>
+
+                        <div class="project-tech">
+                            <i>COMING SOON</i>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+     CAPSTONE PROJECT — DIGOS LANDSLIDE SYSTEM
+===================================================== -->
+
+        <section id="capstone" class="section capstone-section">
+
+            <!-- SECTION HEADER -->
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-number">04</span>
+                    <span class="section-label">RESEARCH & DEVELOPMENT</span>
+                </div>
+
+                <h2>My <em>Capstone</em> Project</h2>
+            </div>
+
+            <div class="capstone-container reveal">
+
+                <!-- PROJECT STATUS -->
+                <div class="capstone-topline">
+                    <span class="capstone-status">
+                        <span class="capstone-status-dot"></span>
+                        FUTURE SYSTEM DEVELOPMENT
+                    </span>
+
+                    <span class="capstone-code">VP / GIS-001</span>
+                </div>
+
+                <!-- MAIN PROJECT CONTENT -->
+                <div class="capstone-main-grid">
+
+                    <!-- LEFT: PROJECT INFORMATION -->
+                    <div class="capstone-information">
+
+                        <span class="capstone-category">
+                            GEOGRAPHIC INFORMATION SYSTEM
+                        </span>
+
+                        <h3>
+                            Digos Landslide
+                            <em>Susceptibility System</em>
+                        </h3>
+
+                        <p class="capstone-description">
+                            A GIS-based system designed to assess landslide
+                            susceptibility, visualize environmental and spatial
+                            information, and provide a scenario-based three-year
+                            outlook for Digos City, Davao del Sur.
+                        </p>
+
+                        <div class="capstone-tags">
+                            <span>GIS</span>
+                            <span>LANDSLIDE ASSESSMENT</span>
+                            <span>SPATIAL ANALYSIS</span>
+                            <span>DECISION SUPPORT</span>
+                        </div>
+
+                        <div class="capstone-actions">
+                            <a href="https://landslide-system-6zj5.onrender.com/" target="_blank"
+                                class="primary-button">
+                                <span>EXPLORE THE PROJECT</span>
+                                <span class="btn-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <span class="capstone-development-label">
+                                CURRENTLY IN DEVELOPMENT
+                            </span>
+                        </div>
+
+                        <div class="capstone-project-meta">
+                            <div>
+                                <span>STUDY AREA</span>
+                                <strong>Digos City, Davao del Sur</strong>
+                            </div>
+
+                            <div>
+                                <span>OUTLOOK COVERAGE</span>
+                                <strong>2027 — 2029</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT: ACTUAL GIS MAP -->
+                    <div class="capstone-visual">
+
+                        <div class="capstone-map-heading">
+                            <span>01 / GIS VISUALIZATION</span>
+                            <span class="capstone-live-label">
+                                <span></span> PROJECT PREVIEW
+                            </span>
+                        </div>
+
+                        <div class="capstone-map">
+
+                            <img src="map.png"
+                                alt="GIS environmental data visualization of Digos City showing terrain, satellite-derived layers, and mapped locations"
+                                class="capstone-map-image">
+
+                        </div>
+
+                        <div class="capstone-map-caption">
+                            <span>ENVIRONMENTAL DATA VISUALIZATION</span>
+                            <span>DIGOS CITY • PHILIPPINES</span>
+                        </div>
+
+                        <!-- OUTLOOK INFORMATION -->
+                        <div class="capstone-outlook">
+
+                            <div class="capstone-outlook-icon">
+                                <span>↗</span>
+                            </div>
+
+                            <div>
+                                <small>THREE-YEAR OUTLOOK</small>
+                                <strong>2027 — 2029</strong>
+                                <span>SCENARIO-BASED SPATIAL ASSESSMENT</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PROJECT NOTE -->
+                <div class="capstone-note">
+                    <span class="capstone-note-icon">i</span>
+
+                    <p>
+                        The three-year outlook explores possible changes in
+                        susceptibility under defined environmental scenarios.
+                        It is not a prediction of exact landslide events or dates.
+                    </p>
+                </div>
+
+                <!-- PROJECT FEATURES -->
+                <div class="capstone-features" id="capstone-details">
+
+                    <article class="capstone-feature">
+                        <span class="feature-number">01 / MAPPING</span>
+
+                        <div>
+                            <h4>Susceptibility Mapping</h4>
+
+                            <p>
+                                Visualize areas according to their assessed
+                                landslide susceptibility levels through
+                                interactive GIS maps.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="capstone-feature">
+                        <span class="feature-number">02 / OUTLOOK</span>
+
+                        <div>
+                            <h4>Three-Year Outlook</h4>
+
+                            <p>
+                                Explore 2027–2029 scenario-based spatial
+                                outlooks using defined environmental
+                                assumptions.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="capstone-feature">
+                        <span class="feature-number">03 / ANALYSIS</span>
+
+                        <div>
+                            <h4>Environmental Analysis</h4>
+
+                            <p>
+                                Examine terrain, rainfall, vegetation,
+                                and satellite-derived environmental
+                                information.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="capstone-feature">
+                        <span class="feature-number">04 / MONITORING</span>
+
+                        <div>
+                            <h4>Change Detection</h4>
+
+                            <p>
+                                Explore potential surface-change monitoring
+                                and review alerts, subject to data availability
+                                and technical feasibility.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- BOTTOM INFORMATION -->
+                <div class="capstone-bottom">
+                    <span>RESEARCH • TECHNOLOGY • SPATIAL INTELLIGENCE</span>
+                    <span>VP / 2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             EXPERIENCE SECTION
+        ===================================================== -->
+        <section id="experience" class="section experience-section">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-number">04</span>
+                    <span class="section-label">MY EXPERIENCE</span>
+                </div>
+                <h2>
+                    Work &amp; <em>Experience</em>
+                </h2>
+            </div>
+
+            <!-- OJT -->
+            <div class="experience-block reveal card-3d">
+                <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                <div class="experience-visual">
+                    <img src="ojt.jpg" alt="On-the-Job Training">
+                    <span>OJT / 2026</span>
+                </div>
+
+                <div class="experience-content">
+                    <span class="experience-date">2026</span>
+                    <span class="experience-type">ON-THE-JOB TRAINING</span>
+
+                    <h3>On-the-Job Training</h3>
+
+                    <p>
+                        My OJT experience allowed me to experience a real workplace
+                        environment and apply what I learned as an Information Technology student.
+                    </p>
+
+                    <p>
+                        I developed my communication, responsibility, teamwork,
+                        and ability to work under pressure while completing assigned tasks.
+                    </p>
+
+                    <div class="experience-skills">
+                        <span>Camera Operation</span>
+                        <span>Request Forms</span>
+                        <span>Video Recording</span>
+                        <span>Workplace Skills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPES -->
+            <div class="experience-block spes-block reveal card-3d">
+                <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                <div class="experience-visual spes-visual">
+                    <div class="spes-logo">SPES</div>
+                    <span>SUMMER WORK EXPERIENCE</span>
+                </div>
+
+                <div class="experience-content">
+                    <span class="experience-date">SUMMER EXPERIENCE</span>
+                    <span class="experience-type">SPECIAL PROGRAM FOR EMPLOYMENT OF STUDENTS</span>
+
+                    <h3>SPES Summer Work Experience</h3>
+
+                    <p>
+                        Through SPES, I gained practical experience in an actual
+                        workplace during the summer.
+                    </p>
+
+                    <p>
+                        My responsibilities included arranging and organizing files,
+                        encoding data, handling documents, and assisting with assigned office tasks.
+                    </p>
+
+                    <p>
+                        This experience helped me improve my attention to detail,
+                        organization, time management, responsibility, and ability to follow instructions.
+                    </p>
+
+                    <div class="experience-skills">
+                        <span>File Organization</span>
+                        <span>Data Encoding</span>
+                        <span>Document Handling</span>
+                        <span>Office Tasks</span>
+                        <span>Teamwork</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EDUCATION SECTION
+        ===================================================== -->
+        <section id="education" class="section education-section">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-number">05</span>
+                    <span class="section-label">MY ACADEMIC JOURNEY</span>
+                </div>
+                <h2>
+                    Education &amp; <em>Learning</em>
+                </h2>
+            </div>
+
+            <div class="timeline">
+                <!-- DSSC -->
+                <button class="timeline-item reveal card-3d" type="button" data-school="Davao Del Sur State College"
+                    data-level="COLLEGE" data-course="Bachelor of Science in Information Technology"
+                    data-address="Barangay Matti, Digos City, Davao del Sur" data-images="DSSC copy.jpg,dssc3.jpg"
+                    data-map="Davao Del Sur State College">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-year">CURRENT</span>
+
+                    <span class="timeline-content">
+                        <small>COLLEGE</small>
+                        <strong>Bachelor of Science in Information Technology</strong>
+                        <em>Davao Del Sur State College</em>
+                        <span>Programming • Web Development • Databases • Software Development</span>
+                    </span>
+
+                    <span class="timeline-arrow">↗</span>
+                </button>
+
+                <!-- PITS -->
+                <button class="timeline-item reveal delay-1 card-3d" type="button"
+                    data-school="Philippine International Technological School (PITS)" data-level="SENIOR HIGH SCHOOL"
+                    data-course="ICT Graduate" data-address="Doña Aurora Extension, Zone III, Digos City, Davao del Sur"
+                    data-images="pits.jpg,pits2.jpg,pits3.jpg"
+                    data-map="Philippine International Technological School PITS Philippines">
+
+                    <div class="xmas-string xmas-string-card" aria-hidden="true"></div>
+
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-year">2022–2024</span>
+
+                    <span class="timeline-content">
+                        <small>SENIOR HIGH SCHOOL</small>
+                        <strong>ICT Graduate</strong>
+                        <em>Philippine International Technological School (PITS)</em>
+                        <span>Information and Communications Technology</span>
+                    </span>
+
+                    <span class="timeline-arrow">↗</span>
+                </button>
+            </div>
+
+            <p class="education-note">
+                Click an education entry to view school details, photos,
+                address, and the school location in Maps.
+            </p>
+        </section>
+
+        <!-- =====================================================
+             CONTACT SECTION
+        ===================================================== -->
+        <section id="contact" class="section contact-section">
+            <div class="contact-terminal reveal card-3d">
+                <div class="xmas-string xmas-string-top" aria-hidden="true"></div>
+
+                <div class="terminal-header">
+                    <span>VP / COMMUNICATION TERMINAL</span>
+                    <span>● ONLINE</span>
+                </div>
+
+                <div class="contact-content">
+                    <span class="section-label">06 / LET'S CONNECT</span>
+
+                    <h2>
+                        Have a project<br>
+                        <em>in mind?</em>
+                    </h2>
+
+                    <p>
+                        Send a message, give feedback, or connect with me
+                        through my social platforms.
+                    </p>
+
+                    <form id="contactForm" class="feedback-form" action="https://formspree.io/f/mppwazpd" method="POST">
+                        <div class="form-grid">
+                            <label>
+                                <span>YOUR NAME</span>
+                                <input id="senderName" name="name" type="text" placeholder="Your name" required
+                                    autocomplete="name">
+                            </label>
+
+                            <label>
+                                <span>YOUR EMAIL</span>
+                                <input id="senderEmail" name="email" type="email" placeholder="you@example.com" required
+                                    autocomplete="email">
+                            </label>
+                        </div>
+
+                        <label>
+                            <span>MESSAGE / FEEDBACK</span>
+                            <textarea id="senderMessage" name="message" rows="5"
+                                placeholder="Write your message or feedback..." required></textarea>
+                        </label>
+
+                        <button class="primary-button" type="submit" id="submitBtn">
+                            <span id="submitBtnText">SEND MESSAGE</span> <span class="btn-arrow"
+                                aria-hidden="true">↗</span>
+                        </button>
+
+                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+                    </form>
+
+                    <div class="social-links">
+                        <a href="https://mail.google.com/mail/u/0/?fs=1&to=vriethpaulmalilong@gmail.com&tf=cm">
+                            EMAIL <span>↗</span>
+                        </a>
+
+                        <a href="https://github.com/stazer0505" target="_blank" rel="noopener noreferrer">
+                            GITHUB <span>↗</span>
+                        </a>
+
+                        <a href="https://www.facebook.com/profile.php?id=100089800183858" target="_blank"
+                            rel="noopener noreferrer">
+                            FACEBOOK <span>↗</span>
+                        </a>
+                        <a href="https://www.instagram.com/itzreme0/?hl=en" target="_blank" rel="noopener noreferrer">
+                            INSTAGRAM <span>↗</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            VP<span>.</span>
+        </div>
+
+        <div>
+            © 2026 Vrieth Paul. BSIT Student Portfolio.
+        </div>
+
+        <div>
+            DESIGNED &amp; DEVELOPED BY VRIETH PAUL
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         PROJECT MODAL (INTERACTIVE CAROUSEL & DETAILS)
+    ===================================================== -->
+    <!-- =====================================================
+         PROJECT MODAL (INTERACTIVE CAROUSEL & DETAILS)
+    ===================================================== -->
+    <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="projectModalTitle">
+        <div class="modal-backdrop" data-close="project"></div>
+
+        <div class="modal-box project-modal">
+            <!-- Subtle Jungle Edge Accents -->
+            <div class="modal-jungle-decor top-left" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <path d="M0 0 Q40 10 50 50 Q10 40 0 0Z" fill="var(--jungle-green)" opacity="0.18" />
+                    <path d="M0 0 Q20 30 15 60" stroke="var(--accent)" stroke-width="1.5" opacity="0.25" />
+                </svg>
+            </div>
+            <div class="modal-jungle-decor bottom-right" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <path d="M80 80 Q40 70 30 30 Q70 40 80 80Z" fill="var(--jungle-green)" opacity="0.18" />
+                    <path d="M80 80 Q60 50 65 20" stroke="var(--accent)" stroke-width="1.5" opacity="0.25" />
+                </svg>
+            </div>
+
+            <!-- Premium Circular Glass Close Button Inside Modal -->
+            <button class="modal-close" type="button" data-close="project" aria-label="Close project modal">
+                <span class="close-icon">×</span>
+            </button>
+
+            <!-- Responsive Two-Panel Showcase Grid -->
+            <div class="modal-grid">
+                <!-- Left Panel: Project Image Area & Controls -->
+                <div class="modal-gallery-panel">
+                    <div class="modal-gallery">
+                        <a id="projectImageLink" href="#" target="_blank" rel="noopener noreferrer"
+                            title="Click to open project site">
+                            <img id="projectModalImage" src="" alt="Project Preview">
+                            <div class="image-open-hint">
+                                <span>OPEN PROJECT ↗</span>
+                            </div>
+                        </a>
+
+                        <!-- Integrated Counter Badge -->
+                        <div class="gallery-counter" id="galleryCounter">
+                            1 / 1
+                        </div>
+
+                        <!-- Circular Glass Navigation Arrows -->
+                        <button class="gallery-arrow prev" id="projectPrev" type="button"
+                            aria-label="Previous project screenshot">
+                            ‹
+                        </button>
+                        <button class="gallery-arrow next" id="projectNext" type="button"
+                            aria-label="Next project screenshot">
+                            ›
+                        </button>
+                    </div>
+
+                    <!-- Dots Below Image -->
+                    <div class="gallery-dots" id="projectGalleryDots"></div>
+                </div>
+
+                <!-- Right Panel: Project Information -->
+                <div class="modal-info-panel">
+                    <div class="modal-info-header">
+                        <span id="projectModalType" class="project-tag-pill"></span>
+                        <h2 id="projectModalTitle"></h2>
+                    </div>
+
+                    <div class="modal-info-body">
+                        <p id="projectModalDescription"></p>
+
+                        <div class="project-tech-group">
+                            <strong class="tech-title">TECHNOLOGIES</strong>
+                            <div id="projectModalTech" class="project-tech"></div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <a id="projectVisit" href="#" target="_blank" rel="noopener noreferrer" class="primary-button">
+                            <span>VISIT PROJECT</span> <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <small class="placeholder-note">
+                        Images automatically rotate. Click arrows or dots to navigate. Click preview image or button to
+                        visit.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         EDUCATION MODAL (SCHOOL CAROUSEL & GOOGLE MAPS)
+    ===================================================== -->
+    <div class="modal" id="educationModal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="schoolName">
+        <div class="modal-backdrop" data-close="education"></div>
+
+        <div class="modal-box education-modal">
+            <!-- Subtle Jungle Edge Accents -->
+            <div class="modal-jungle-decor top-left" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <path d="M0 0 Q40 10 50 50 Q10 40 0 0Z" fill="var(--jungle-green)" opacity="0.18" />
+                    <path d="M0 0 Q20 30 15 60" stroke="var(--accent)" stroke-width="1.5" opacity="0.25" />
+                </svg>
+            </div>
+            <div class="modal-jungle-decor bottom-right" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <path d="M80 80 Q40 70 30 30 Q70 40 80 80Z" fill="var(--jungle-green)" opacity="0.18" />
+                    <path d="M80 80 Q60 50 65 20" stroke="var(--accent)" stroke-width="1.5" opacity="0.25" />
+                </svg>
+            </div>
+
+            <!-- Premium Circular Glass Close Button Inside Modal -->
+            <button class="modal-close" type="button" data-close="education" aria-label="Close education modal">
+                <span class="close-icon">×</span>
+            </button>
+
+            <!-- Responsive Two-Panel Showcase Grid -->
+            <div class="modal-grid">
+                <!-- Left Panel: School Photo Carousel -->
+                <div class="modal-gallery-panel">
+                    <div class="school-gallery">
+                        <div class="school-gallery-stack"></div>
+                        <img id="schoolImage" src="" alt="School">
+
+                        <!-- Integrated Counter Badge -->
+                        <div class="gallery-counter" id="schoolGalleryCounter">
+                            1 / 1
+                        </div>
+
+                        <!-- Circular Glass Navigation Arrows -->
+                        <button class="gallery-arrow prev" id="schoolPrev" type="button"
+                            aria-label="Previous school photo">
+                            ‹
+                        </button>
+                        <button class="gallery-arrow next" id="schoolNext" type="button" aria-label="Next school photo">
+                            ›
+                        </button>
+                    </div>
+
+                    <!-- Dots Below Image -->
+                    <div class="gallery-dots" id="schoolGalleryDots"></div>
+                </div>
+
+                <!-- Right Panel: School Information -->
+                <div class="modal-info-panel">
+                    <div class="modal-info-header">
+                        <span id="schoolLevel" class="project-tag-pill"></span>
+                        <h2 id="schoolName"></h2>
+                        <h3 id="schoolCourse" class="school-course-title"></h3>
+                    </div>
+
+                    <div class="modal-info-body">
+                        <div class="address-box">
+                            <strong>ADDRESS</strong>
+                            <p id="schoolAddress"></p>
+                        </div>
+                    </div>
+
+                    <div class="map-actions">
+                        <!-- Note: OPEN IN MAPS preserved externally - NO embedded map! -->
+                        <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer" class="primary-button">
+                            <span>OPEN IN MAPS</span> <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <small class="placeholder-note">
+                        School photos automatically rotate. Click the arrows or dots to view a specific photo.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
